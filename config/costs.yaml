@@ -1,0 +1,15 @@
+# Every number here is an ASSUMPTION in US dollars, chosen to be plausible and easy to challenge. None is company data.
+# reports/results.md shows which conclusions survive when they change.
+agent_hourly: 30.0            # front-line agent, fully loaded
+specialist_hourly: 45.0       # senior agent who investigates unfamiliar tickets
+review_minutes: 2.0           # agent reads a deferred ticket and picks a team
+investigate_minutes: 4.0      # specialist works out what an unfamiliar ticket is
+rework_minutes: 6.0           # wrong team opens, reads, realises, reassigns
+harm: {low: 1.0, medium: 5.0, high: 25.0}   # customer-side cost of the delay, by the harm level of the TRUE team
+agent_accuracy: 0.95          # agent picks the right team, familiar ticket
+agent_accuracy_unfamiliar: 0.80
+specialist_accuracy: 0.98
+unnoticed_issue: 5.0          # a new kind of issue passes through without anyone noting that it is new
+compute_hourly: 0.05          # one CPU core; seconds per ticket are measured
+# Assumed make-up of incoming tickets. The benchmark cannot tell us this.
+mix: {familiar: 0.93, new_issue: 0.05, off_topic: 0.02}

@@ -1,0 +1,156 @@
+{
+ "config_sha256": "a740409b1c620b4a18bb61d416be11928023d65add020bd4e4a1caacb9dfe4e4",
+ "rules": {
+  "router": "highest validation macro-F1",
+  "calibrator": "lowest out-of-fold validation log-loss",
+  "signals": "highest cross-validated AUROC on validation-only new intents"
+ },
+ "router": "minilm/neighbours",
+ "calibrator": "temperature",
+ "signals": "all four",
+ "policy": "three-way",
+ "alone": [
+  {
+   "router": "minilm/neighbours",
+   "calibrator": "temperature",
+   "signals": "all four"
+  },
+  {
+   "router": "minilm/neighbours",
+   "calibrator": "temperature",
+   "signals": "all four"
+  },
+  {
+   "router": "minilm/prototypes",
+   "calibrator": "temperature",
+   "signals": "all four"
+  },
+  {
+   "router": "minilm/neighbours",
+   "calibrator": "temperature",
+   "signals": "all four"
+  },
+  {
+   "router": "minilm/neighbours",
+   "calibrator": "temperature",
+   "signals": "all four"
+  }
+ ],
+ "settings": [
+  {
+   "tfidf_kind": "word+char",
+   "tfidf/linear": {
+    "C": 30
+   },
+   "tfidf/neighbours": {
+    "k": 20,
+    "power": 1
+   },
+   "tfidf/prototypes": {
+    "per_team": 20
+   },
+   "minilm/linear": {
+    "C": 100
+   },
+   "minilm/neighbours": {
+    "k": 20,
+    "power": 32
+   },
+   "minilm/prototypes": {
+    "per_team": 80
+   }
+  },
+  {
+   "tfidf_kind": "word+char",
+   "tfidf/linear": {
+    "C": 30
+   },
+   "tfidf/neighbours": {
+    "k": 20,
+    "power": 1
+   },
+   "tfidf/prototypes": {
+    "per_team": 20
+   },
+   "minilm/linear": {
+    "C": 10
+   },
+   "minilm/neighbours": {
+    "k": 10,
+    "power": 32
+   },
+   "minilm/prototypes": {
+    "per_team": 80
+   }
+  },
+  {
+   "tfidf_kind": "word+char",
+   "tfidf/linear": {
+    "C": 30
+   },
+   "tfidf/neighbours": {
+    "k": 20,
+    "power": 1
+   },
+   "tfidf/prototypes": {
+    "per_team": 40
+   },
+   "minilm/linear": {
+    "C": 30
+   },
+   "minilm/neighbours": {
+    "k": 20,
+    "power": 32
+   },
+   "minilm/prototypes": {
+    "per_team": 80
+   }
+  },
+  {
+   "tfidf_kind": "word+char",
+   "tfidf/linear": {
+    "C": 30
+   },
+   "tfidf/neighbours": {
+    "k": 20,
+    "power": 1
+   },
+   "tfidf/prototypes": {
+    "per_team": 20
+   },
+   "minilm/linear": {
+    "C": 30
+   },
+   "minilm/neighbours": {
+    "k": 10,
+    "power": 32
+   },
+   "minilm/prototypes": {
+    "per_team": 80
+   }
+  },
+  {
+   "tfidf_kind": "word+char",
+   "tfidf/linear": {
+    "C": 30
+   },
+   "tfidf/neighbours": {
+    "k": 40,
+    "power": 1
+   },
+   "tfidf/prototypes": {
+    "per_team": 40
+   },
+   "minilm/linear": {
+    "C": 30
+   },
+   "minilm/neighbours": {
+    "k": 5,
+    "power": 8
+   },
+   "minilm/prototypes": {
+    "per_team": 80
+   }
+  }
+ ]
+}
